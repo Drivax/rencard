@@ -71,3 +71,7 @@ input{margin-top:16px;padding:14px 20px;font:inherit;border:2px solid;border-rad
 @media(min-width:701px){#intro h1{font-size:clamp(52px,8.2vw,116px)}}
 
 main section:has(.places) p{max-width:480px;margin:24px auto}
+.dates{justify-content:center}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+#days button:disabled,#times button:disabled{background:#e5e3dd;border-color:#d3d0ca;color:#777570;opacity:1;cursor:not-allowed}
+#days button:enabled{background:var(--ink);color:white}

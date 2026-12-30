@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rencard — On se voit ?</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rencard — On se voit ?</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=30"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="star" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="currentColor" stroke-width="1.5"/>
@@ -51,11 +51,11 @@
 <section hidden><button class="back" onclick="show(0)">← Le programme</button><h1>On va <em>où ?</em></h1><p>« Le cœur a ses raisons, que la raison ne connaît point »</p>
 <div class="places"><button onclick="place('Saint-Michel')"><i>G</i>Saint-Michel <b>→</b></button><button onclick="place('Châtelet')"><i>D</i>Châtelet <b>→</b></button></div></section>
 <section hidden><button class="back" onclick="show(1)" id="district"></button><h1>On se voit <em>quand ?</em></h1>
-<div class="dates"><button aria-label="Semaine précédente" id="prev" onclick="week(-1)">←</button><strong id="month"></strong><button aria-label="Semaine suivante" onclick="week(1)">→</button></div>
-<div id="days"></div><p>À quelle heure ?</p><div id="times"></div>
+<div class="dates"><strong id="month">30 déc. 2026 – 12 janv. 2027</strong></div>
+<div id="days"></div><p id="hours">À quelle heure ?</p><div id="times"></div>
 <button class="cta" id="confirmDate" disabled onclick="finish()">Voir le récap <b>→</b></button></section>
 <section hidden><button class="back" onclick="show(2)">← Modifier</button>
 <h1>Ça me <em>dit !</em></h1><div class="ticket"><svg viewBox="0 0 60 60"><use href="#heart"/></svg><p id="message"></p></div>
 <p>Ton prénom</p>
-<form><input required maxlength="40" aria-label="Ton prénom" autocomplete="given-name" placeholder="Ton prénom"><button class="cta" id="send">Partager avec Alex</button></form><button class="back" id="copy">Copier le message</button><p role="status" id="statusMsg"></p></section>
-<section hidden><h1>C’est <em>envoyé !</em></h1><p id="receipt"></p><p>Je te confirme le bar par message.</p></section></main><script src="app.js"></script></body></html>
+<form><input required maxlength="40" aria-label="Ton prénom" autocomplete="given-name" placeholder="Ton prénom"><button class="cta" id="send">Envoyer à Alex</button></form><p role="status" id="statusMsg"></p></section>
+<section hidden><h1>C’est <em>envoyé !</em></h1><p id="receipt"></p><p>Je te confirme le bar par message.</p></section></main><script src="app.js?v=30"></script></body></html>

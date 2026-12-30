@@ -57,6 +57,7 @@ function calendar(){
  $('hours').textContent=!ready?'…':open?tr('À quelle heure ?','Pick a time','Scegli un orario'):tr('Aucun créneau disponible.','No times available.','Nessun orario disponibile.')
  $('times').replaceChildren(...times.map(t=>choice(t,time===t,busy||!available(t),()=>{time=t;$('statusMsg').textContent='';calendar()})))
  $('confirmDate').disabled=busy||!time
+ $('firstName').disabled=busy
  $('district').disabled=busy
 }
 async function refresh(){
@@ -76,6 +77,13 @@ async function refresh(){
 setInterval(()=>{if(!$('district').closest('section').hidden)refresh()},20000)
 async function finish(){
  if(busy||!available(time))return calendar()
+ const input=$('firstName')
+ const name=input.value.trim().normalize('NFC')
+ if(!/^\p{L}[\p{L}\p{M} ’'ʼ‐‑-]{0,39}$/u.test(name)){
+ input.setCustomValidity(tr('Indique ton prénom.','Enter your first name.','Inserisci il tuo nome.'))
+ input.reportValidity()
+ return
+ }
  const slot=time
  busy=true
  calendar()
@@ -84,7 +92,7 @@ async function finish(){
  const key='rdv-'+city+slot
  const id=sessionStorage.getItem(key)||crypto.randomUUID()
  sessionStorage.setItem(key,id)
- const r=await fetch(api,{method:'POST',body:new URLSearchParams({city,time:slot,id}),signal:AbortSignal.timeout(20000)})
+ const r=await fetch(api,{method:'POST',body:new URLSearchParams({city,time:slot,id,name}),signal:AbortSignal.timeout(20000)})
  if(r.status===409){
  taken.add(slot)
  $('statusMsg').textContent=tr('Créneau déjà pris.','This time is already booked.','Orario già prenotato.')

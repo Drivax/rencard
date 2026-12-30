@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rencard — On se voit ?</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=31"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="star" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="currentColor" stroke-width="1.5"/>
+<g id="heart"><path fill="#f54236" d="M30 54C-25 16 11 -10 30 12C50 -10 84 18 30 54Z"/><path d="M23 20v5m12 -6v5m-13 6q8 9 16 -1" fill="none"/></g>
+<g id="glass"><path d="M0 71v44m-21 4q21 -9 42 0Z" fill="#fff"/><path fill="#fffaf0" d="M-39 17H39L27 52Q0 90 -27 52Z"/><path fill="#ff9284" d="M-34 31H34L27 52Q0 90 -27 52Z"/><path d="M-24 39l4 10" stroke="white" stroke-width="5"/><path d="M-9 43L-32 0"/><circle cx="-10" cy="40" r="8" fill="#f54236"/></g>
+</defs></svg>
+<header><a href="./index.html"><svg viewBox="0 0 60 60"><use href="#heart"/></svg>Rencard</a><span><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Paris, France</span></header>
+<main>
+<section id="about">
+<h1>Moi, <em>en bref.</em></h1>
+<div class="stickers" aria-label="Portrait d’Alex"><span>🏋️‍♂️</span><span>🗿</span><span>🤫</span><span>💪</span><span>😏</span><span>🐺</span></div>
+<button class="cta" onclick="show(0)">Le plan de la soirée</button>
+</section>
+<section id="intro" hidden>
+<h1>On se <em>voit ?<svg viewBox="0 0 260 27"><path d="M3 23Q105 -9 255 12Q124 7 3 23Z"/></svg></em></h1>
+<p>« Sous le pont Mirabeau coule la Seine »</p>
+<div class="route">
+<article>
+<svg viewBox="0 0 220 160"><ellipse cx="110" cy="147" rx="80" ry="5" class="shadow"/>
+<use href="#glass" transform="translate(72 30) rotate(17)"/><use href="#glass" transform="translate(150 30) scale(-1 1) rotate(17)"/>
+<path stroke="#f54236" stroke-width="5" d="M110 32V13m-13 23-10-13m36 13 10-13"/>
+<use href="#star" x="18" y="95"/><use href="#star" x="204" y="64"/></svg>
+<div><small>01</small><h2>Un verre</h2><p>Tu choisis le quartier,<br> je trouve le bar.</p></div></article>
+<article>
+<svg viewBox="0 0 220 160">
+<circle cx="137" cy="78" r="48" stroke="none" fill="#ffb5a4"/>
+<path fill="#fff7e6" d="M65 111Q96 74 99 23h5q5 57 35 88h-18q-19-33-38 0Z"/>
+<path d="M101 22V10m-5 24h11M94 51l17 15H89l19-15M84 80h34M91 70h21" />
+<path fill="#ff7262" d="M81 79h41v6H81zM92 48h18v5H92Z"/>
+<path d="M24 111V60m-6 0h12l3-17H15Zm6-17v-6m157 74V60m-6 0h12l3-17h-18Zm6-17v-6" fill="#ffcf60"/>
+<path d="M10 100h200m-178 0v11m20-11v11m105-11v11m14-11v11"/>
+<path fill="#ffc2b3" d="M9 110h202v22h-16q-10-21-37 0h-9q-37-29-78 0h-9q-16-20-38 0H9Z"/>
+<path d="M18 139h48m11 5h49m13-5h58m-35 9h18m-137 1h13M128 25q6-3 10 5 3-9 10-8"/>
+<use href="#heart" transform="translate(44 62) rotate(-13) scale(.62)"/></svg>
+<div><small>02</small><h2>Un détour</h2><p>Les quais de Seine,<br> si on est bien.</p></div></article>
+<article>
+<svg viewBox="0 0 220 160">
+<path fill="#ffce55" d="M133 15A64 64 0 1 0 171 121Q77 127 133 15Z"/>
+<path d="M86 63q6-10 12 0m-16 21q11 13 21-1m0-14 6 6-7 2"/>
+<ellipse cx="79" cy="75" rx="8" ry="5" stroke="none" fill="#f54236"/>
+<use href="#star" x="34" y="46"/><use href="#star" x="186" y="91"/><use href="#star" x="42" y="129"/>
+<use href="#heart" transform="translate(141 33) rotate(14) scale(.77)"/>
+<path fill="#fffaf0" d="M101 142q-2-16 15-16 6-29 34-15 17-11 24 13 21-1 20 18Z"/><path d="M117 150h48"/></svg>
+<div><small>03</small><h2>Le dernier métro</h2><p>Ou l’avant-dernier,<br> si tu bosses demain.</p></div></article>
+</div>
+<button class="cta" onclick="show(1)">Choisir le quartier <b>→</b></button>
+
+</section>
+<section hidden><button class="back" onclick="show(0)">← Le programme</button><h1>On va <em>où ?</em></h1><p>« Le cœur a ses raisons, que la raison ne connaît point »</p>
+<div class="places"><button onclick="place('Saint-Michel')"><i>G</i>Saint-Michel <b>→</b></button><button onclick="place('Châtelet')"><i>D</i>Châtelet <b>→</b></button></div></section>
+<section hidden><button class="back" onclick="show(1)" id="district"></button><h1>On se voit <em>quand ?</em></h1>
+<div class="dates"><strong id="month">30 déc. 2026 – 12 janv. 2027</strong></div>
+<div id="days"></div><p id="hours">À quelle heure ?</p><div id="times"></div>
+<button class="cta" id="confirmDate" disabled onclick="finish()">Voir le récap <b>→</b></button></section>
+<section hidden><button class="back" onclick="show(2)">← Modifier</button>
+<h1>Ça me <em>dit !</em></h1><div class="ticket"><svg viewBox="0 0 60 60"><use href="#heart"/></svg><p id="message"></p></div>
+<p>Ton prénom</p>
+<form><input required maxlength="40" aria-label="Ton prénom" autocomplete="given-name" placeholder="Ton prénom"><button class="cta" id="send">Envoyer à Alex</button></form><p role="status" id="statusMsg"></p></section>
+<section hidden><h1>C’est <em>envoyé !</em></h1><p id="receipt"></p><p>Je te confirme le bar par message.</p></section></main><script src="app.js?v=31"></script></body></html>

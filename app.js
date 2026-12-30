@@ -47,7 +47,7 @@ setInterval(()=>{if(!$('district').closest('section').hidden)calendar()},30000)
 function finish(){
  if(!available(time))return calendar()
  $('message').textContent='Un verre à '+area+', '+fmt(day,{weekday:'long',day:'numeric',month:'long'})+' à '+time.replace(':',' h ')+' ?'
- $('statusMsg').textContent=''
+ $('statusMsg').textContent=formKey?'':navigator.share?'Choisis Mail dans le menu de partage.':'L’envoi par e-mail n’est pas encore activé.'
  show(3)
 }
 const formKey=''

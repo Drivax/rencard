@@ -75,3 +75,11 @@ main section:has(.places) p{max-width:480px;margin:24px auto}
 #days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 #days button:disabled,#times button:disabled{background:#e5e3dd;border-color:#d3d0ca;color:#777570;opacity:1;cursor:not-allowed}
 #days button:enabled{background:var(--ink);color:white}
+.languages{padding:clamp(60px,15vh,160px) 0}
+.languages nav{display:flex;justify-content:center;gap:clamp(10px,3vw,34px);margin:52px auto}
+.languages a{display:grid;place-items:center;gap:12px;width:min(26vw,160px);color:inherit;text-decoration:none;font-weight:700;font-size:clamp(15px,3vw,20px)}
+.languages a span{display:grid;place-items:center;width:100%;aspect-ratio:1;border:2px solid var(--ink);border-radius:50%;box-shadow:4px 5px var(--ink);font:clamp(40px,11vw,82px)/1 'Apple Color Emoji','Segoe UI Emoji',sans-serif;background:#ffcb54;transition:transform .2s}
+.languages a:nth-child(2) span{background:#ffafa2}
+.languages a:nth-child(3) span{background:#bfdace}
+.languages a:is(:hover,:focus-visible) span{transform:translateY(-6px) rotate(-6deg)}
+@media(max-width:700px){html:not([lang=fr]) #intro h1{font-size:11vw}}

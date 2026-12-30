@@ -70,12 +70,4 @@ input{margin-top:16px;padding:14px 20px;font:inherit;border:2px solid;border-rad
 @media(max-width:700px){#intro h1{font-size:13.6vw}}
 @media(min-width:701px){#intro h1{font-size:clamp(52px,8.2vw,116px)}}
 
-sup{font-size:.65em;color:var(--red);margin-left:3px}
-.notes{max-width:530px;margin:26px auto}
-.notes summary{cursor:pointer;font-size:16px;text-decoration:underline;text-underline-offset:4px;list-style:none;padding:8px}
-.notes summary::-webkit-details-marker{display:none}
-.notes summary:hover,.notes[open] summary{color:#ba281f}
-.notes p{text-align:left;border-top:1px solid #221f3133;padding:16px 6px 0;font-size:17px}
-.notes strong{display:block;font:900 20px Fraunces,serif;letter-spacing:-.04em;margin-bottom:6px}
-.notes i{font:italic 17px Georgia,serif;border:0}
 main section:has(.places) p{max-width:480px;margin:24px auto}

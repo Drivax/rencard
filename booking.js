@@ -2,8 +2,24 @@ const $=id=>document.getElementById(id)
 const lang=document.documentElement.lang
 const tr=(fr,en,it)=>({fr,en,it})[lang]
 const api='https://rencard-reservations-ax.dimpledpepper64.chatgpt.site/slots'
-let city,area,time,busy=false,taken=new Set(),ready=false
-const day=new Date(2026,11,30,12)
+let city,area,time,busy=false,days=[],ready=false
+let day,age
+$('ageForm').onsubmit=e=>{
+ e.preventDefault()
+ age=Number($('age').value)
+ const allowed=age>=23&&age<=29
+ $('ageForm').hidden=true
+ $('gate').hidden=allowed
+ $('about').hidden=!allowed
+ $('halt').hidden=allowed
+ window.scrollTo(0,0)
+}
+$('editAge').onclick=()=>{
+ $('halt').hidden=true
+ $('ageForm').hidden=false
+ $('age').select()
+}
+const localDate=d=>new Date(d+'T12:00:00')
 const times=['17:30','17:45','18:00','18:15','18:30','18:45','19:00']
 const fmt=(d,options)=>d.toLocaleDateString(tr('fr-FR','en-GB','it-IT'),options)
 const error=tr('Réservation indisponible. Réessaie dans un instant.','Booking unavailable. Please try again shortly.','Prenotazione non disponibile. Riprova tra poco.')
@@ -27,6 +43,8 @@ function place(index,part){
  area=$('cities').children[index].lastChild.textContent+(index?'':' · '+district)
  $('district').textContent='← '+area
  time=null
+ day=null
+ days=[]
  ready=false
  $('statusMsg').textContent=''
  show(2)
@@ -41,17 +59,30 @@ function choice(label,active,disabled,click){
  el.onclick=click
  return el
 }
+function enabled(d){
+ return d.paris===city.startsWith('Paris')&&d.times.length>0
+}
 function available(t){
- return ready&&times.includes(t)&&!taken.has(t)&&Date.now()>=Date.parse('2026-12-30T00:00+01:00')&&Date.now()<Date.parse('2026-12-30T'+t+':00+01:00')
+ return ready&&days.some(d=>d.date===day&&enabled(d)&&d.times.includes(t))
 }
 function calendar(){
- const open=times.some(available)
+ if(!days.some(d=>enabled(d)&&d.date===day)){
+ day=days.find(enabled)?.date
+ time=null
+ }
+ const open=!!day
  if(!available(time))time=null
- $('days').replaceChildren(...Array.from({length:14},(_,i)=>{
- const d=new Date(2026,11,30+i,12)
- const enabled=i===0&&open
- const el=choice(fmt(d,{weekday:'short'})+'\n'+d.getDate(),enabled,!enabled||busy,()=>calendar())
- el.setAttribute('aria-label',fmt(d,{dateStyle:'full'}))
+ const label=d=>fmt(localDate(d.date),{day:'numeric',month:'short',year:'numeric'})
+ $('month').textContent=days.length?label(days[0])+' – '+label(days.at(-1)):''
+ $('days').replaceChildren(...days.map(d=>{
+ const date=localDate(d.date)
+ const el=choice(fmt(date,{weekday:'short'})+'\n'+date.getDate(),day===d.date,!enabled(d)||busy,()=>{
+ day=d.date
+ time=null
+ $('statusMsg').textContent=''
+ calendar()
+ })
+ el.setAttribute('aria-label',fmt(date,{dateStyle:'full'}))
  return el
  }))
  $('hours').textContent=!ready?'…':open?tr('À quelle heure ?','Pick a time','Scegli un orario'):tr('Aucun créneau disponible.','No times available.','Nessun orario disponibile.')
@@ -65,10 +96,10 @@ async function refresh(){
  try{
  const r=await fetch(api,{cache:'no-store',signal:AbortSignal.timeout(10000)})
  if(!r.ok)throw Error()
- const list=await r.json()
+ const {days:list}=await r.json()
  if(!Array.isArray(list))throw Error()
  if(busy)return
- for(const t of list)taken.add(t)
+ days=list
  if(!ready)$('statusMsg').textContent=''
  ready=true
  }catch{if(!ready)$('statusMsg').textContent=error}
@@ -89,17 +120,18 @@ async function finish(){
  calendar()
  $('statusMsg').textContent=tr('Réservation en cours…','Booking…','Prenotazione in corso…')
  try{
- const key='rdv-'+city+slot
+ const key='rdv-'+city+day+slot
  const id=sessionStorage.getItem(key)||crypto.randomUUID()
  sessionStorage.setItem(key,id)
- const r=await fetch(api,{method:'POST',body:new URLSearchParams({city,time:slot,id,name}),signal:AbortSignal.timeout(20000)})
+ const r=await fetch(api,{method:'POST',body:new URLSearchParams({city,time:slot,id,name,age,date:day}),signal:AbortSignal.timeout(20000)})
  if(r.status===409){
- taken.add(slot)
+ const selected=days.find(d=>d.date===day)
+ selected.times=selected.times.filter(t=>t!==slot)
  $('statusMsg').textContent=tr('Créneau déjà pris.','This time is already booked.','Orario già prenotato.')
  return
  }
  if(!r.ok||!(await r.json()).ok)throw Error()
- $('receipt').textContent=area+' · '+fmt(day,{weekday:'long',day:'numeric',month:'long'})+' · '+slot
+ $('receipt').textContent=area+' · '+fmt(localDate(day),{weekday:'long',day:'numeric',month:'long'})+' · '+slot
  show(3)
  }catch{$('statusMsg').textContent=error}
  finally{busy=false;calendar()}

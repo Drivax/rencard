@@ -89,3 +89,12 @@ main section:has(.places) p{max-width:480px;margin:24px auto}
 #cities button:nth-child(4){background:#ffcb54}
 #cities i{font-size:14px;flex-shrink:0}
 @media(max-width:520px){#cities button{flex-direction:column;font-size:26px;padding:16px}}
+#gate{padding-top:clamp(55px,15vh,145px)}
+#age{display:block;width:9rem;text-align:center;margin:40px auto 0;font-size:1.55rem;font-weight:700}
+.stopSign{width:min(72vw,370px);aspect-ratio:1;margin:0 auto 30px;background:#d8221b;display:grid;place-items:center;position:relative;isolation:isolate;color:white;font:900 min(22vw,110px) Arial,sans-serif;letter-spacing:-.05em;clip-path:polygon(29% 0,71% 0,100% 29%,100% 71%,71% 100%,29% 100%,0 71%,0 29%)}
+.stopSign:before,.stopSign:after{content:'';position:absolute;inset:2%;clip-path:inherit;background:white;z-index:-1}
+.stopSign:after{inset:4%;background:#d8221b}
+#days button:enabled[aria-pressed=false]{background:transparent;color:var(--ink)}
+#days button:enabled[aria-pressed=true]{background:var(--red);color:white}
+#days button{padding:7px 0}
+#cities button:disabled{background:#e5e3dd;box-shadow:none}

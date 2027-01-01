@@ -173,5 +173,5 @@ $('no').onclick=e=>{
  {transform:'translate('+dx*.015+'px,'+dy*.015+'px) rotate(-5deg)',offset:.8},
  {transform:'none'}
  ],{duration:380,easing:'ease-out'})
- $('decline').hidden=false
+ $('decline').hidden=jump<3
 }

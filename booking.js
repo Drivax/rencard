@@ -230,7 +230,7 @@ function invite(index,part){
  $('tossTitle').textContent=tr('Qui offre le premier verre ?','Who’s buying the first round?','Chi offre il primo giro?')
  $('toss').setAttribute('aria-label',tossLabel)
  $('toss').disabled=false
- $('result').textContent=tossLabel
+ $('result').textContent=''
  $('next').hidden=true
  $('next').textContent=tr('Choisir un créneau','Pick a time','Scegli un orario')
  $('next').onclick=()=>{

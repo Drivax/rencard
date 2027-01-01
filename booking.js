@@ -184,14 +184,36 @@ const venues=[
 ]
 const slow=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const tossLabel=tr('Lancer la pièce','Flip the coin','Lancia la moneta')
-let opening,tossAnimation
+let opening,tossAnimation,scratches
+function updateWax(){
+ const hint=$('scratchHint')
+ hint.hidden=scratches===4
+ hint.textContent=hint.dataset.label+' · '+scratches+'/4'
+ $('seal').dataset.stage=scratches
+ $('seal').setAttribute('aria-label',hint.textContent)
+}
+function chipWax(){
+ if(slow())return
+ const seal=$('seal')
+ const wax=seal.firstElementChild
+ wax.animate([{transform:'rotate(-7deg) scale(.91)'},{transform:'rotate(4deg)'},{transform:'none'}],{duration:210})
+ for(let i=0;i<9;i++){
+ const chip=document.createElement('span')
+ chip.className='waxChip'
+ seal.parentElement.append(chip)
+ const a=Math.random()*Math.PI*2,r=35+Math.random()*45
+ const x=Math.cos(a)*r,y=Math.sin(a)*r
+ chip.animate([{transform:'translate(0,0)'},{transform:'translate('+x+'px,'+y+'px) rotate(190deg)',offset:.55},{transform:'translate('+x*1.25+'px,'+(y+45)+'px) rotate(360deg)',opacity:0}],{duration:380+Math.random()*180,easing:'ease-out'}).onfinish=()=>chip.remove()
+ }
+}
 function invite(index,part){
  clearTimeout(opening)
  tossAnimation?.cancel()
  const [title,address]=venues[index===0?part:index+1]
  $('backCity').textContent='← '+area
  $('mystery').textContent=tr('Le lieu secret','The secret spot','Il posto segreto')
- $('seal').setAttribute('aria-label',tr('Ouvrir l’enveloppe','Open the envelope','Apri la busta'))
+ scratches=0
+ updateWax()
  $('seal').setAttribute('aria-expanded','false')
  $('seal').disabled=false
  $('post').classList.remove('opened')
@@ -220,6 +242,11 @@ function invite(index,part){
  show(4)
 }
 $('seal').onclick=()=>{
+ if(scratches>=4)return
+ scratches++
+ updateWax()
+ chipWax()
+ if(scratches<4)return
  $('seal').disabled=true
  $('seal').setAttribute('aria-expanded','true')
  $('post').classList.add('opened')

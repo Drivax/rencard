@@ -186,11 +186,8 @@ const slow=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const tossLabel=tr('Lancer la pièce','Flip the coin','Lancia la moneta')
 let opening,tossAnimation,scratches
 function updateWax(){
- const hint=$('scratchHint')
- hint.hidden=scratches===4
- hint.textContent=hint.dataset.label+' · '+scratches+'/4'
  $('seal').dataset.stage=scratches
- $('seal').setAttribute('aria-label',hint.textContent)
+ $('seal').setAttribute('aria-label',tr('Sceau de cire','Wax seal','Sigillo di ceralacca'))
 }
 function chipWax(){
  if(slow())return

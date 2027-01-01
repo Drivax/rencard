@@ -147,7 +147,6 @@ main section:has(.places) p{max-width:480px;margin:24px auto}
 #game h2{font-size:clamp(34px,5vw,62px);text-wrap:balance}
 #game #toss{margin:clamp(122px,18vh,180px) auto 18px}
 #game #coin,#game #coin span{width:128px;height:128px;font-size:66px}
-#scratchHint{margin:0;font-size:16px;font-weight:700}
 #seal[data-stage="1"] span{clip-path:polygon(0 0,74% 0,64% 15%,72% 16%,59% 31%,81% 23%,77% 33%,100% 20%,100% 110%,0 110%)}
 #seal[data-stage="2"] span{clip-path:polygon(0 0,66% 0,54% 17%,61% 21%,43% 42%,79% 27%,74% 39%,100% 25%,100% 110%,29% 110%,45% 78%,28% 83%,46% 55%,0 76%)}
 #seal[data-stage="3"] span{clip-path:polygon(0 0,65% 0,45% 20%,50% 25%,22% 55%,72% 30%,68% 47%,100% 31%,100% 64%,59% 83%,67% 67%,37% 80%,49% 53%,0 70%)}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rencard — Shall we meet?</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=37"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rencard — Shall we meet?</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=38"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="star" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="currentColor" stroke-width="1.5"/>
@@ -33,7 +33,7 @@
 <use href="#glass" transform="translate(72 30) rotate(17)"/><use href="#glass" transform="translate(150 30) scale(-1 1) rotate(17)"/>
 <path stroke="#f54236" stroke-width="5" d="M110 32V13m-13 23-10-13m36 13 10-13"/>
 <use href="#star" x="18" y="95"/><use href="#star" x="204" y="64"/></svg>
-<div><small>01</small><h2>A drink</h2><p>You pick the city,<br> I’ll find the bar.</p></div></article>
+<div><small>01</small><h2>A drink</h2></div></article>
 <article>
 <svg viewBox="0 0 220 160">
 <circle cx="137" cy="78" r="48" stroke="none" fill="#ffb5a4"/>
@@ -45,7 +45,7 @@
 <path fill="#ffc2b3" d="M9 110h202v22h-16q-10-21-37 0h-9q-37-29-78 0h-9q-16-20-38 0H9Z"/>
 <path d="M18 139h48m11 5h49m13-5h58m-35 9h18m-137 1h13M128 25q6-3 10 5 3-9 10-8"/>
 <use href="#heart" transform="translate(44 62) rotate(-13) scale(.62)"/></svg>
-<div><small>02</small><h2>A detour</h2><p>A walk together,<br> if we feel like it.</p></div></article>
+<div><small>02</small><h2>A detour</h2></div></article>
 <article>
 <svg viewBox="0 0 220 160">
 <path fill="#ffce55" d="M133 15A64 64 0 1 0 171 121Q77 127 133 15Z"/>
@@ -54,14 +54,14 @@
 <use href="#star" x="34" y="46"/><use href="#star" x="186" y="91"/><use href="#star" x="42" y="129"/>
 <use href="#heart" transform="translate(141 33) rotate(14) scale(.77)"/>
 <path fill="#fffaf0" d="M101 142q-2-16 15-16 6-29 34-15 17-11 24 13 21-1 20 18Z"/><path d="M117 150h48"/></svg>
-<div><small>03</small><h2>What next?</h2><p>Another drink<br> or one last stroll?</p></div></article>
+<div><small>03</small><h2>What next?</h2></div></article>
 </div>
 <button class="cta" onclick="show(1)">Pick a city <b>→</b></button>
 
 </section>
 <section hidden><button class="back" onclick="show(0)">← The plan</button><h1>Where <em>to?</em></h1><p style="max-width:42rem;margin-inline:auto;text-wrap:balance">“My youth was one long suicide. I rushed to make myself disliked on purpose for fear of being disliked naturally.”</p>
 <div class="places" id="cities"><button onclick="place(0)"><i>FR</i>Paris</button><button onclick="place(1)"><i>FR</i>Nice</button><button onclick="place(2)"><i>IT</i>Parma</button><button onclick="place(3)"><i>IT</i>Milan</button></div><div class="places" id="paris" hidden><button onclick="place(0,0)"><i>L</i>Saint-Michel <b>→</b></button><button onclick="place(0,1)"><i>R</i>Châtelet <b>→</b></button></div><button class="back" id="other" hidden onclick="showCities()">Change city</button></section>
-<section hidden><button class="back" onclick="show(4)" id="district"></button><h1>What <em>time?</em></h1>
+<section hidden><button class="back" onclick="show(5)" id="district"></button><h1>What <em>time?</em></h1>
 <div class="dates"><strong id="month"></strong></div>
 <div id="days"></div><p id="hours">Pick a time</p><div id="times"></div>
 <form id="reservation" onsubmit="event.preventDefault();finish()"><label for="firstName">Your first name</label><br><input id="firstName" required maxlength="40" autocomplete="given-name" autocapitalize="words" oninput="this.setCustomValidity('')">
@@ -73,9 +73,11 @@
 <div class="letter"><div class="flap"></div>
 <div class="note"><strong id="venue"></strong><span id="address"></span><a id="map" target="_blank" rel="noopener noreferrer"></a></div>
 <div class="pocket"></div><button id="seal" aria-expanded="false" aria-controls="venue"><span>♥</span></button></div></div>
-<div id="game" hidden>
+<p id="noDates" hidden></p>
+<button class="cta" id="toGame" hidden></button></section>
+<section id="game" hidden><button class="back" id="backVenue" onclick="show(4)"></button>
 <h2 id="tossTitle"></h2>
 <button id="toss"><span id="coin"><span>♥</span><span>A</span></span></button>
 <p id="result" role="status"></p>
 <button class="cta" id="next"></button>
-</div></section></main><script src="booking.js?v=37"></script></body></html>
+</section></main><script src="booking.js?v=38"></script></body></html>

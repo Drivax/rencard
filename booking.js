@@ -200,15 +200,21 @@ function invite(index,part){
  $('map').textContent=tr('Voir sur la carte','View on map','Vedi sulla mappa')
  $('map').href=$('finalMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(title+' '+address)
  $('finalMap').textContent=title+' · '+address
- $('game').hidden=true
+ $('toGame').hidden=true
+ $('noDates').hidden=true
+ $('backVenue').textContent='← '+title
+ $('toGame').textContent=index===1?tr('Changer de ville','Change city','Cambia città'):tr('Pile ou face','Heads or tails','Testa o croce')
+ $('toGame').onclick=()=>{
+ if(index===1){showCities();show(1);return}
+ show(5)
+ }
  $('tossTitle').textContent=tr('Qui offre le premier verre ?','Who’s buying the first round?','Chi offre il primo giro?')
  $('toss').setAttribute('aria-label',tossLabel)
  $('toss').disabled=false
  $('result').textContent=tossLabel
  $('next').hidden=true
- $('next').textContent=index===1?tr('Changer de ville','Change city','Cambia città'):tr('Choisir un créneau','Pick a time','Scegli un orario')
+ $('next').textContent=tr('Choisir un créneau','Pick a time','Scegli un orario')
  $('next').onclick=()=>{
- if(index===1){showCities();show(1);return}
  show(2);calendar();refresh()
  }
  show(4)
@@ -219,13 +225,13 @@ $('seal').onclick=()=>{
  $('post').classList.add('opened')
  $('mystery').textContent=area
  opening=setTimeout(()=>{
- $('game').hidden=false
- if(city==='Nice')$('tossTitle').textContent=tr('Pas de créneau à Nice pour le moment.','No dates in Nice yet.','Nessuna disponibilità a Nizza per ora.')
- $('toss').hidden=city==='Nice'
- $('next').hidden=city!=='Nice'
- $('result').textContent=city==='Nice'?'':tossLabel
+ $('toGame').hidden=false
+ $('noDates').hidden=city!=='Nice'
+ $('noDates').textContent=tr('Pas de créneau à Nice pour le moment.','No dates in Nice yet.','Nessuna disponibilità a Nizza per ora.')
+ if(!$('invite').hidden){
  $('map').focus({preventScroll:true})
- $('game').scrollIntoView({block:'nearest',behavior:slow()?'instant':'smooth'})
+ $('toGame').scrollIntoView({block:'nearest',behavior:slow()?'instant':'smooth'})
+ }
  },slow()?0:950)
 }
 $('toss').onclick=()=>{
@@ -237,10 +243,10 @@ $('toss').onclick=()=>{
  const t=i/60
  return {transform:'translateY('+(-460*t*(1-t))+'px) rotateX('+turn*t+'deg)'}
  })
- tossAnimation=$('coin').animate(frames,{duration:slow()?0:1250,fill:'forwards'})
+ tossAnimation=$('coin').animate(frames,{duration:slow()?0:2000,fill:'forwards'})
  tossAnimation.onfinish=()=>{
  $('result').textContent=(face?tr('Face','Heads','Testa'):tr('Pile','Tails','Croce'))+tr(' ! Alex offre le premier verre.','! The first round is on Alex.','! Il primo giro lo offre Alex.')
  $('next').hidden=false
- $('next').scrollIntoView({block:'nearest',behavior:slow()?'instant':'smooth'})
+ if(!$('game').hidden)$('next').scrollIntoView({block:'nearest',behavior:slow()?'instant':'smooth'})
  }
 }

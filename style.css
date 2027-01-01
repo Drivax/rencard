@@ -142,3 +142,7 @@ main section:has(.places) p{max-width:480px;margin:24px auto}
 #result{margin:0;font-weight:700}
 #next{margin-top:18px}
 @media(prefers-reduced-motion:reduce){#post,#post *{transition:none!important}}
+#game [hidden]{display:none}
+#game h2{font-size:clamp(34px,5vw,62px);text-wrap:balance}
+#game #toss{margin:clamp(122px,18vh,180px) auto 18px}
+#game #coin,#game #coin span{width:128px;height:128px;font-size:66px}

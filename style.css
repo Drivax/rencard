@@ -98,3 +98,14 @@ main section:has(.places) p{max-width:480px;margin:24px auto}
 #days button:enabled[aria-pressed=true]{background:var(--red);color:white}
 #days button{padding:7px 0}
 #cities button:disabled{background:#e5e3dd;box-shadow:none}
+#single{padding-top:clamp(28px,9vh,100px)}
+#singleTitle{font-size:clamp(42px,8vw,104px);outline:none}
+#track{position:relative;width:min(100%,820px);margin:18px auto 0;height:clamp(250px,44vh,480px)}
+#track button{position:absolute;top:calc(50% - 30px);margin:0;width:min(35vw,145px);padding:15px 0;z-index:1;transition:background .15s}
+#yes{right:54%}
+#no{left:54%;background:#ffcb54;color:var(--ink);touch-action:manipulation}
+#decline{color:inherit;font-size:16px;padding:12px}
+.dashTrail{position:absolute;pointer-events:none;transform-origin:left center}
+.dashTrail span{position:absolute;left:0;height:3px;border-radius:4px;background:var(--red);animation:dash .44s ease-out both}
+.dashTrail span:nth-child(even){background:var(--ink);animation-delay:35ms}
+@keyframes dash{0%{clip-path:inset(0 100% 0 0);opacity:0}40%{clip-path:inset(0 18% 0 10%);opacity:1}100%{clip-path:inset(0 0 0 100%);opacity:0}}

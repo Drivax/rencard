@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rencard — Ci vediamo?</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=34"></head>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rencard — Ci vediamo?</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=35"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="star" d="M0 -12Q1 -1 9 0Q1 1 0 12Q-1 1 -9 0Q-1 -1 0 -12" fill="currentColor" stroke-width="1.5"/>
@@ -13,6 +13,11 @@
  <input type="text" inputmode="numeric" id="age" pattern="[0-9]{1,3}" maxlength="3" placeholder="anni" required autocomplete="off">
  <button class="cta">Continua</button></form>
  <div id="halt" hidden><div class="stopSign" role="alert">STOP</div><button class="back" id="editAge">Modifica la mia età</button></div>
+</div>
+<div hidden id="single">
+<h1 tabindex="-1" id="singleTitle">Sei <em>single?</em></h1>
+<div id="track"><button class="cta" id="yes">Sì</button><button class="cta" id="no">No</button></div>
+<a id="decline" hidden href="./index.html">No, davvero</a>
 </div>
 <section id="about" hidden>
 <h1>Io, <em>in breve.</em></h1>
@@ -61,4 +66,4 @@
 <div id="days"></div><p id="hours">Scegli un orario</p><div id="times"></div>
 <form id="reservation" onsubmit="event.preventDefault();finish()"><label for="firstName">Il tuo nome</label><br><input id="firstName" required maxlength="40" autocomplete="given-name" autocapitalize="words" oninput="this.setCustomValidity('')">
 <button class="cta" id="confirmDate" disabled type="submit">Prenota</button></form><p id="statusMsg" role="status"></p></section>
-<section hidden><h1>Orario <em>prenotato!</em></h1><div class="ticket"><svg viewBox="0 0 60 60"><use href="#heart"/></svg><p id="receipt"></p></div><p>Alex ha ricevuto una notifica.</p></section></main><script src="booking.js?v=34"></script></body></html>
+<section hidden><h1>Orario <em>prenotato!</em></h1><div class="ticket"><svg viewBox="0 0 60 60"><use href="#heart"/></svg><p id="receipt"></p></div><p>Alex ha ricevuto una notifica.</p></section></main><script src="booking.js?v=35"></script></body></html>

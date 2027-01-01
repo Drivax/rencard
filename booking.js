@@ -10,7 +10,8 @@ $('ageForm').onsubmit=e=>{
  const allowed=age>=23&&age<=29
  $('ageForm').hidden=true
  $('gate').hidden=allowed
- $('about').hidden=!allowed
+ $('single').hidden=!allowed
+ if(allowed)$('singleTitle').focus()
  $('halt').hidden=allowed
  window.scrollTo(0,0)
 }
@@ -135,4 +136,42 @@ async function finish(){
  show(3)
  }catch{$('statusMsg').textContent=error}
  finally{busy=false;calendar()}
+}
+
+$('yes').onclick=()=>{
+ $('single').hidden=true
+ $('about').hidden=false
+ window.scrollTo(0,0)
+}
+let jump=0
+$('no').onclick=e=>{
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(reduced||e.detail===0){location.assign('./index.html');return}
+ const btn=$('no'),track=$('track')
+ const w=track.clientWidth-btn.offsetWidth-6,h=track.clientHeight-btn.offsetHeight-6
+ const [u,v]=[[.04,.87],[.96,.14],[.08,.04],[.9,.94],[.62,.02]][jump++%5]
+ const x=w*u,y=h*v
+ const dx=x-btn.offsetLeft,dy=y-btn.offsetTop
+ const distance=Math.hypot(dx,dy)
+ const angle=Math.atan2(dy,dx)
+ const trail=document.createElement('div')
+ trail.className='dashTrail'
+ trail.style.cssText='left:'+(btn.offsetLeft+btn.offsetWidth/2)+'px;top:'+(btn.offsetTop+btn.offsetHeight/2)+'px;width:'+distance+'px;transform:rotate('+angle+'rad)'
+ for(const [i,length] of [52,82,100,66,40].entries()){
+ const line=document.createElement('span')
+ line.style.width=length+'%'
+ line.style.top=(i-2)*7+'px'
+ trail.append(line)
+ }
+ track.append(trail)
+ setTimeout(()=>trail.remove(),480)
+ btn.style.left=x+'px'
+ btn.style.top=y+'px'
+ btn.animate([
+ {transform:'translate('+(-dx)+'px,'+(-dy)+'px)'},
+ {transform:'translate('+(-dx*.45)+'px,'+(-dy*.45)+'px) rotate('+angle+'rad) scale(1.25,.78) rotate('+(-angle)+'rad)',offset:.32},
+ {transform:'translate('+dx*.015+'px,'+dy*.015+'px) rotate(-5deg)',offset:.8},
+ {transform:'none'}
+ ],{duration:380,easing:'ease-out'})
+ $('decline').hidden=false
 }

@@ -48,9 +48,7 @@ function place(index,part){
  days=[]
  ready=false
  $('statusMsg').textContent=''
- show(2)
- calendar()
- refresh()
+ invite(index,part)
 }
 function choice(label,active,disabled,click){
  const el=document.createElement('button')
@@ -61,6 +59,7 @@ function choice(label,active,disabled,click){
  return el
 }
 function enabled(d){
+ if(city==="Nice"||(city==="Parme"&&localDate(d.date).getDay()<2))return false
  return d.paris===city.startsWith('Paris')&&d.times.length>0
 }
 function available(t){
@@ -174,4 +173,74 @@ $('no').onclick=e=>{
  {transform:'none'}
  ],{duration:380,easing:'ease-out'})
  $('decline').hidden=jump<3
+}
+
+const venues=[
+ ["O’Jason Irish Pub","12 rue de la Huchette, 75005 Paris"],
+ ["Au Diable des Lombards","64 rue des Lombards, 75001 Paris"],
+ ["La Part des Anges","17 rue Gubernatis, 06000 Nice"],
+ ["Enoteca Fontana","Strada Farini 24/A, Parma"],
+ ["Cesarino","Piazza Duomo 20, Milano"]
+]
+const slow=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+const tossLabel=tr('Lancer la pièce','Flip the coin','Lancia la moneta')
+let opening,tossAnimation
+function invite(index,part){
+ clearTimeout(opening)
+ tossAnimation?.cancel()
+ const [title,address]=venues[index===0?part:index+1]
+ $('backCity').textContent='← '+area
+ $('mystery').textContent=tr('Le lieu secret','The secret spot','Il posto segreto')
+ $('seal').setAttribute('aria-label',tr('Ouvrir l’enveloppe','Open the envelope','Apri la busta'))
+ $('seal').setAttribute('aria-expanded','false')
+ $('seal').disabled=false
+ $('post').classList.remove('opened')
+ $('venue').textContent=title
+ $('address').textContent=address
+ $('map').textContent=tr('Voir sur la carte','View on map','Vedi sulla mappa')
+ $('map').href=$('finalMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(title+' '+address)
+ $('finalMap').textContent=title+' · '+address
+ $('game').hidden=true
+ $('tossTitle').textContent=tr('Qui offre le premier verre ?','Who’s buying the first round?','Chi offre il primo giro?')
+ $('toss').setAttribute('aria-label',tossLabel)
+ $('toss').disabled=false
+ $('result').textContent=tossLabel
+ $('next').hidden=true
+ $('next').textContent=index===1?tr('Changer de ville','Change city','Cambia città'):tr('Choisir un créneau','Pick a time','Scegli un orario')
+ $('next').onclick=()=>{
+ if(index===1){showCities();show(1);return}
+ show(2);calendar();refresh()
+ }
+ show(4)
+}
+$('seal').onclick=()=>{
+ $('seal').disabled=true
+ $('seal').setAttribute('aria-expanded','true')
+ $('post').classList.add('opened')
+ $('mystery').textContent=area
+ opening=setTimeout(()=>{
+ $('game').hidden=false
+ if(city==='Nice')$('tossTitle').textContent=tr('Pas de créneau à Nice pour le moment.','No dates in Nice yet.','Nessuna disponibilità a Nizza per ora.')
+ $('toss').hidden=city==='Nice'
+ $('next').hidden=city!=='Nice'
+ $('result').textContent=city==='Nice'?'':tossLabel
+ $('map').focus({preventScroll:true})
+ $('game').scrollIntoView({block:'nearest',behavior:slow()?'instant':'smooth'})
+ },slow()?0:950)
+}
+$('toss').onclick=()=>{
+ const face=Math.random()<.5
+ const turn=face?1800:1980
+ $('toss').disabled=true
+ $('result').textContent='…'
+ const frames=Array.from({length:61},(_,i)=>{
+ const t=i/60
+ return {transform:'translateY('+(-460*t*(1-t))+'px) rotateX('+turn*t+'deg)'}
+ })
+ tossAnimation=$('coin').animate(frames,{duration:slow()?0:1250,fill:'forwards'})
+ tossAnimation.onfinish=()=>{
+ $('result').textContent=(face?tr('Face','Heads','Testa'):tr('Pile','Tails','Croce'))+tr(' ! Alex offre le premier verre.','! The first round is on Alex.','! Il primo giro lo offre Alex.')
+ $('next').hidden=false
+ $('next').scrollIntoView({block:'nearest',behavior:slow()?'instant':'smooth'})
+ }
 }
